@@ -1,0 +1,1 @@
+int create_archive(const char *archive_path, int num_files, char *files[]);

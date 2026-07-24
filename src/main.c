@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include "tar_header.h"
 #include "extract.h"
+#include "archive.h"
 
 
 int list_archive(const char *archive_path) {
@@ -46,7 +47,11 @@ int main(int argc, char *argv[]) {
         }
         else
             if(strcmp(argv[1], "-c") == 0) {
-
+                if(argc < 4) {
+                    fprintf(stderr, "Error: Must specify at least one file or directory to archive!\n");
+                    return -1;
+                }
+                return create_archive(argv[2], argc-3, &argv[3]);
             }
             else {
                 fprintf(stderr, "Unknown option: %s\n", argv[1]);
