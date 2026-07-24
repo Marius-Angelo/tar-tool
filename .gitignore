@@ -2,3 +2,4 @@ out
 *.o
 *.tar
 .vscode/
+test_tar/
