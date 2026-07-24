@@ -1,14 +1,12 @@
 #include <stdio.h>
+#include <string.h>
 #include <stdlib.h>
 #include "tar_header.h"
-
-long octal_to_dec(const char *str) {
-    return strtol(str, NULL, 8);
-}
+#include "extract.h"
 
 
-int main(int argc, char *argv[]) {
-    FILE *archive = fopen(argv[1], "rb");
+int list_archive(const char *archive_path) {
+    FILE *archive = fopen(archive_path, "rb");
     if(!archive ) {
         perror("Error opening archive!");
         return -1;
@@ -27,5 +25,33 @@ int main(int argc, char *argv[]) {
         fseek(archive, bytes_to_skip, SEEK_CUR);
     }
     fclose(archive);
+    return 0;
+}
+
+int main(int argc, char *argv[]) {
+    if (argc < 3) {
+        fprintf(stderr, "Usage: %s <option> <archive.tar> [files...]\n", argv[0]);
+        fprintf(stderr, "Options:\n");
+        fprintf(stderr, "  -t    List contents of the archive\n");
+        fprintf(stderr, "  -x    Extract files from the archive\n");
+        fprintf(stderr, "  -c    Create a new archive\n");
+        return -1;
+    }
+    if(strcmp(argv[1], "-t") == 0) {
+        list_archive(argv[2]);
+    }
+    else
+        if(strcmp(argv[1], "-x") == 0) {
+            return extract_archive(argv[2]);
+        }
+        else
+            if(strcmp(argv[1], "-c") == 0) {
+
+            }
+            else {
+                fprintf(stderr, "Unknown option: %s\n", argv[1]);
+                return -1;
+            }
+
     return 0;
 }
